@@ -1,0 +1,19 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #f5f5f3; color: #1d1d1b; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+header, .toolbar, .connection { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+header { justify-content: space-between; }
+h1 { font-size: 1.3rem; }
+.toolbar { margin: 8px 0; }
+input, select, button { font: inherit; padding: 4px 8px; }
+.badge { padding: 4px 10px; border-radius: 999px; background: #e4e4e0; }
+.badge.live { background: #d5efd8; color: #14532d; }
+.badge.reconnecting, .badge.paused { background: #fde9c8; color: #7c4a03; }
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.board section { background: #eaeae6; border-radius: 8px; padding: 8px; }
+.board h2 { font-size: 1rem; margin: 0 0 8px; }
+.card { display: grid; gap: 2px; background: #fff; border-radius: 6px; padding: 8px; margin-bottom: 8px;
+  text-decoration: none; color: inherit; overflow-wrap: anywhere; }
+.meta { font-size: 0.8rem; color: #5c5c57; }
+.warning { background: #fde9c8; padding: 8px; border-radius: 6px; }
+[role="alert"] { color: #9f1c1c; }
+@media (max-width: 700px) { .board { grid-template-columns: minmax(0, 1fr); } }

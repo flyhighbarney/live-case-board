@@ -1,0 +1,77 @@
+fragment CaseSummary on Case {
+  id
+  title
+  customer
+  priority
+  status
+  assignee
+  version
+}
+
+fragment CaseDetail on Case {
+  ...CaseSummary
+  description
+  createdAt
+  updatedAt
+  history {
+    id
+    at
+    actor
+    kind
+    detail
+  }
+}
+
+query Board($search: String, $assignee: String) {
+  cases(search: $search, assignee: $assignee) {
+    ...CaseSummary
+  }
+}
+
+query CasePage($id: ID!) {
+  case(id: $id) {
+    ...CaseDetail
+  }
+}
+
+subscription BoardEvents {
+  caseEvents {
+    kind
+    case {
+      ...CaseSummary
+    }
+  }
+}
+
+subscription CaseEvents($id: ID!) {
+  caseEvents(caseId: $id) {
+    kind
+    case {
+      ...CaseDetail
+    }
+  }
+}
+
+mutation CreateCase($input: NewCase!, $actor: String!) {
+  createCase(input: $input, actor: $actor) {
+    ...CaseSummary
+  }
+}
+
+mutation AssignCase($id: ID!, $assignee: String, $expectedVersion: Int!, $actor: String!) {
+  assignCase(id: $id, assignee: $assignee, expectedVersion: $expectedVersion, actor: $actor) {
+    ...CaseDetail
+  }
+}
+
+mutation ChangeStatus($id: ID!, $status: Status!, $expectedVersion: Int!, $actor: String!) {
+  changeStatus(id: $id, status: $status, expectedVersion: $expectedVersion, actor: $actor) {
+    ...CaseDetail
+  }
+}
+
+mutation AddNote($id: ID!, $body: String!, $actor: String!) {
+  addNote(id: $id, body: $body, actor: $actor) {
+    ...CaseDetail
+  }
+}

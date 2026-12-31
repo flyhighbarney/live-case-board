@@ -1,0 +1,68 @@
+type Case {
+  id: ID!
+  title: String!
+  customer: String!
+  description: String!
+  priority: Priority!
+  status: Status!
+  assignee: String
+  version: Int!
+  createdAt: String!
+  updatedAt: String!
+  history: [HistoryEntry!]!
+}
+
+type CaseEvent {
+  kind: CaseEventKind!
+  case: Case
+}
+
+enum CaseEventKind {
+  SYNC
+  CREATED
+  CHANGED
+}
+
+type HistoryEntry {
+  id: ID!
+  at: String!
+  actor: String!
+  kind: String!
+  detail: String!
+}
+
+type Mutation {
+  createCase(input: NewCase!, actor: String!): Case!
+  assignCase(id: ID!, assignee: String, expectedVersion: Int!, actor: String!): Case!
+  changeStatus(id: ID!, status: Status!, expectedVersion: Int!, actor: String!): Case!
+  addNote(id: ID!, body: String!, actor: String!): Case!
+}
+
+input NewCase {
+  title: String!
+  customer: String!
+  description: String! = ""
+  priority: Priority! = MEDIUM
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+type Query {
+  cases(status: Status = null, assignee: String = null, search: String = null): [Case!]!
+  case(id: ID!): Case
+}
+
+enum Status {
+  NEW
+  OPEN
+  PENDING
+  RESOLVED
+}
+
+type Subscription {
+  caseEvents(caseId: ID = null): CaseEvent!
+}
